@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Welcome | Gaurav's Portfolio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+:root{
+  --bg:#111;
+  --fg:#f5f5f5;
+  --accent:#ffd000;
+  --card:#1b1b1b;
+}
+
+body.light{
+  --bg:#f5f5f5;
+  --fg:#111;
+  --card:#ffffff;
+}
+
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'Poppins',sans-serif;
+  transition:.4s;
+  opacity:0;
+  transform:translateY(10px);
+  animation:fadeIn .6s ease-out forwards;
+}
+
+@keyframes fadeIn{
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* BULB */
+.bulb-wrap{
+  position:fixed;
+  top:0;
+  right:40px;
+  z-index:999;
+  cursor:pointer;
+}
+.bulb-wrap::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:50%;
+  width:2px;
+  height:80px;
+  background:#666;
+  transform:translateX(-50%);
+}
+.bulb{
+  margin-top:80px;
+  width:32px;
+  height:32px;
+  border-radius:50%;
+  background:#555;
+  transition:.4s,box-shadow .25s ease-out;
+}
+.bulb:hover{
+  box-shadow:0 0 10px var(--accent),0 0 20px var(--accent);
+}
+body.light .bulb{
+  background:var(--accent);
+  box-shadow:0 0 20px var(--accent),0 0 40px var(--accent);
+}
+
+/* HEADER */
+header{ padding:28px 100px 12px; }
+header h1 span{ color:var(--accent); }
+
+/* NAV */
+.nav{
+  display:flex;
+  gap:28px;
+  padding:20px 100px;
+}
+.nav a{ text-decoration:none; }
+
+.nav-item{
+  padding:14px 20px;
+  border-radius:30px;
+  background:var(--card);
+  color:var(--fg);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+  transition:.15s ease-out;
+}
+.nav-item:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 6px var(--accent),0 0 14px var(--accent);
+}
+.nav-item span{
+  font-size:12px;
+  color:var(--accent);
+}
+
+/* SECTIONS */
+.section{
+  display:none;
+  padding:24px 100px;
+  max-width:720px;
+  line-height:1.6;
+  opacity:0;
+  transition:opacity .35s ease;
+}
+.section.active{
+  display:block;
+  opacity:1;
+}
+
+/* TIMELINE */
+.timeline{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  padding-left:30px;
+}
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:6px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:var(--accent);
+  opacity:.5;
+}
+
+.card{
+  position:relative;
+  background:var(--card);
+  padding:20px;
+  border-radius:12px;
+  box-shadow:0 0 12px rgba(255,208,0,.3);
+  transition:.15s ease-out;
+}
+.card::before{
+  content:"";
+  position:absolute;
+  left:-30px;
+  top:24px;
+  width:12px;
+  height:12px;
+  background:var(--accent);
+  border-radius:50%;
+}
+.card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 0 20px var(--accent);
+}
+
+/* BADGE */
+.badge{
+  margin-left:10px;
+  padding:2px 10px;
+  font-size:11px;
+  border-radius:12px;
+  background:rgba(255,208,0,.15);
+  color:var(--accent);
+}
+
+/* STACK TAGS */
+.stack{
+  margin-top:10px;
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+.stack span{
+  font-size:11px;
+  padding:4px 10px;
+  border-radius:12px;
+  background:rgba(255,208,0,.15);
+  color:var(--accent);
+}
+
+/* HELLO BUTTON */
+.hello-button{
+  display:inline-block;
+  margin-top:14px;
+  padding:10px 16px;
+  border-radius:20px;
+  text-decoration:none;
+  color:var(--fg);
+  background:var(--card);
+  box-shadow:0 0 10px rgba(0,0,0,.25);
+  transition:.15s ease-out;
+}
+.hello-button:hover{
+  box-shadow:0 0 14px var(--accent);
+  transform:translateY(-2px);
+}
+
+/* CONTACT (NEW – DOES NOT TOUCH EXISTING) */
+.contact-card{
+  background:var(--card);
+  padding:24px;
+  border-radius:14px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  animation:contactPulse 3s ease-in-out infinite;
+}
+
+@keyframes contactPulse{
+  0%{box-shadow:0 0 10px rgba(255,208,0,.25);}
+  50%{box-shadow:0 0 22px rgba(255,208,0,.45);}
+  100%{box-shadow:0 0 10px rgba(255,208,0,.25);}
+}
+
+.contact-item{
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.contact-item i{
+  color:var(--accent);
+  font-size:18px;
+}
+.contact-item a{
+  color:var(--fg);
+  text-decoration:none;
+}
+.contact-item a:hover{
+  color:var(--accent);
+}
+</style>
+</head>
+
+<body>
+
+<div class="bulb-wrap"><div class="bulb"></div></div>
+
+<header>
+  <h1>Welcome<span>,</span></h1>
+</header>
+
+<nav class="nav">
+  <a href="#" class="nav-item" data-target="home"><i class="fa-solid fa-house"></i><span>Home</span></a>
+  <a href="#" class="nav-item" data-target="education"><i class="fa-solid fa-graduation-cap"></i><span>Education</span></a>
+  <a href="#" class="nav-item" data-target="work"><i class="fa-solid fa-briefcase"></i><span>Work</span></a>
+  <a href="#" class="nav-item" data-target="projects"><i class="fa-solid fa-laptop-code"></i><span>Projects</span></a>
+  <a href="#" class="nav-item" data-target="contact"><i class="fa-solid fa-envelope"></i><span>Contact</span></a>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+Hello, I'm Gaurav Mishra, a Computer Science and Engineering graduate from India.<br><br>
+I grew up solving maths problems, then hopped into engineering, and now I build websites and test code for fun (and bugs for free).
+I enjoy turning caffeine into code, debugging lessons into better solutions, and transforming ideas into websites that are not just functional but also enjoyable to use.
+When I'm not coding, I love exploring new technologies, optimizing workflows, and finding clever ways to make everyday tasks a little more efficient.
+Essentially, I create digital experiences that people actually want to interact with one line of code at a time.
+
+<a href="mailto:gauravmishra19115@gmail.com" class="hello-button" id="helloButton">👋 Say, Hello!</a>
+</div>
+
+<!-- EDUCATION -->
+<div id="education" class="section">
+<h2 style="color:var(--accent)">Education</h2>
+<div class="timeline">
+  <div class="card">
+    <strong>Computer Science Engineering</strong><br>
+    2021–2025<br>
+    G.H. Raisoni College of Engineering and Management, MH, IN.<br>
+    CGPA: 7.18
+  </div>
+  <div class="card">
+    <strong>Higher Secondary Education</strong><br>
+    2021<br>
+    Hadas Junior College, MH, IN.<br>
+    Percentage: 84%
+  </div>
+  <div class="card">
+    <strong>Secondary Education</strong><br>
+    2019<br>
+    Hadas High School, MH, IN.<br>
+    Percentage: 84%
+  </div>
+</div>
+</div>
+
+<!-- WORK -->
+<div id="work" class="section">
+<h2 style="color:var(--accent)">Work Experience</h2>
+<div class="timeline">
+
+  <div class="card">
+    <strong>Python Developer</strong><span class="badge">Current</span><br>
+    Company Name – R.S. Solutions<br>
+    <small>January 2025 – Present, Jaipur</small>
+    <ul>
+      <li>Contributed to the design, development, and testing of Python-based applications, supporting scalable and maintainable system architecture.</li>
+      <li>Collaborated with senior engineers to analyze, debug, optimize, and refactor code, improving performance and long-term maintainability.</li>
+      <li>Participated actively in code reviews, adopting best practices for clean, reusable, and well-documented code.</li>
+      <li>Used Git and GitHub for version control, feature branching, and collaborative development workflows.</li>
+      <li>Demonstrated a strong learning mindset, quickly adapting to new tools, frameworks, and development patterns.</li>
+    </ul>
+    <div class="stack"><span>Python</span><span>Git</span><span>GitHub</span><span>Testing</span></div>
+  </div>
+
+  <div class="card">
+    <strong>Software Tester Intern</strong><br>
+    Company Name – Nass Technologies<br>
+    <small>July 2024 – December 2024, Nagpur</small>
+    <ul>
+      <li>Executed exploratory, regression, and smoke testing for clinical and healthcare applications, identifying high-impact defects prior to release.</li>
+      <li>Collaborated cross-functionally with developers and domain experts to ensure functional accuracy aligned with healthcare protocols.</li>
+      <li>Designed data-driven test scenarios simulating real-world clinical workflows and complex user interactions.</li>
+      <li>Utilized JIRA for defect tracking, reporting reproducible issues with detailed steps and impact analysis.</li>
+      <li>Applied risk-based testing strategies to maximize coverage while maintaining efficiency.</li>
+      <li>Conducted cross-platform compatibility testing across operating systems and healthcare devices.</li>
+    </ul>
+    <div class="stack"><span>Testing</span><span>JIRA</span></div>
+  </div>
+
+</div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="section">
+<h2 style="color:var(--accent)">Projects</h2>
+<div class="timeline">
+
+  <div class="card">
+    <strong>Candle Stick Prediction Model</strong>
+    <ul>
+      <li>Developed a deep learning-based financial prediction system using LSTM (Long Short-Term Memory) networks.</li>
+      <li>Preprocessed historical candlestick data and engineered features to enhance model accuracy.</li>
+      <li>Implemented model validation and hyperparameter tuning for improved trend forecasting.</li>
+      <li>Built data visualization dashboards to support decision-making and market insights.</li>
+    </ul>
+    <div class="stack"><span>Python</span><span>Pandas</span><span>YFinance</span><span>LSTM</span></div>
+  </div>
+
+  <div class="card">
+    <strong>Clinical Data Management Software with HRMS</strong><br>
+    Nass Technologies • www.intellero.com
+    <ul>
+      <li>Tested end-to-end clinical workflows including patient data management, reporting, and HRMS modules.</li>
+      <li>Designed and executed test cases covering payroll, attendance, leave management, and compliance.</li>
+      <li>Ensured system stability, compliance, and usability during frequent updates and releases.</li>
+    </ul>
+    <div class="stack"><span>Testing</span><span>HRMS</span><span>Healthcare</span></div>
+  </div>
+
+</div>
+</div>
+
+<!-- CONTACT (ONLY THIS WAS ADDED) -->
+<div id="contact" class="section">
+<h2 style="color:var(--accent)">Contact</h2>
+
+<div class="contact-card">
+  <div class="contact-item">
+    <i class="fa-solid fa-envelope"></i>
+    <a href="mailto:gauravmishra19115@gmail.com">gauravmishra19115@gmail.com</a>
+  </div>
+
+  <div class="contact-item">
+    <i class="fa-brands fa-linkedin"></i>
+    <a href="https://www.linkedin.com/in/gaurav-mishra-180a68393" target="_blank">
+      www.linkedin.com/in/gaurav-mishra-180a68393
+    </a>
+  </div>
+
+  <div class="contact-item">
+    <i class="fa-solid fa-phone"></i>
+    +91 81779 56850
+  </div>
+</div>
+</div>
+
+<script>
+document.querySelectorAll('.nav-item').forEach(item=>{
+  item.onclick=e=>{
+    e.preventDefault();
+    document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+    document.getElementById(item.dataset.target).classList.add('active');
+  };
+});
+document.querySelector('.bulb-wrap').onclick=()=>document.body.classList.toggle('light');
+document.getElementById('helloButton').onclick=function(){this.textContent="👋 Hello there!!";}
+</script>
+
+</body>
+</html>
